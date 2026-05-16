@@ -1,0 +1,1764 @@
+<!DOCTYPE html>
+<!-- saved from url=(0032)http://127.0.0.1:5500/index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RHISAANVI — Luxury Jewellery House</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com/">
+  <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+  <link href="./RHISAANVI — Luxury Jewellery House_files/css2" rel="stylesheet">
+
+  <style>
+    /* ============================================================
+       CSS CUSTOM PROPERTIES — BRAND IDENTITY
+    ============================================================ */
+    :root {
+      --black:        #080808;
+      --charcoal:     #111111;
+      --gold:         #C9A84C;
+      --gold-champ:   #E8C97E;
+      --gold-pale:    #F5E4B0;
+      --ivory:        #FAF6EF;
+      --glow:         rgba(201, 168, 76, 0.35);
+      --glow-soft:    rgba(201, 168, 76, 0.12);
+      --glow-bright:  rgba(201, 168, 76, 0.6);
+      --font-display: 'Cinzel', serif;
+      --font-body:    'Cormorant Garamond', serif;
+      --font-ui:      'Raleway', sans-serif;
+    }
+
+    /* ============================================================
+       RESET & BASE
+    ============================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background: var(--black);
+      color: var(--ivory);
+      font-family: var(--font-body);
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+    /* ============================================================
+       CUSTOM GOLD SCROLLBAR
+    ============================================================ */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--black); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 2px; }
+
+    /* ============================================================
+       CUSTOM CURSOR
+    ============================================================ */
+    #cursor-dot {
+      position: fixed;
+      width: 8px; height: 8px;
+      background: var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99999;
+      transform: translate(-50%, -50%);
+      transition: transform 0.1s ease, background 0.3s ease;
+    }
+    #cursor-ring {
+      position: fixed;
+      width: 36px; height: 36px;
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 99998;
+      transform: translate(-50%, -50%);
+      transition: width 0.4s ease, height 0.4s ease, border-color 0.3s ease, transform 0.15s ease;
+    }
+    body.hovering #cursor-ring {
+      width: 60px; height: 60px;
+      border-color: var(--gold-champ);
+    }
+
+    /* ============================================================
+       NAVIGATION
+    ============================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 1.5rem 4rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background 0.7s ease, border-bottom 0.7s ease, padding 0.5s ease;
+    }
+    nav.scrolled {
+      background: rgba(8, 8, 8, 0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--gold);
+      padding: 1rem 4rem;
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      font-family: var(--font-ui);
+      font-weight: 300;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ivory);
+      text-decoration: none;
+      position: relative;
+      padding-bottom: 4px;
+    }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.5s ease;
+    }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-links a:hover { color: var(--gold-champ); }
+
+    .nav-cta {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 0.7rem 1.4rem;
+      cursor: none;
+      transition: background 0.5s ease, color 0.5s ease;
+      position: relative;
+      overflow: hidden;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .nav-cta::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.25), transparent);
+      transition: left 0.6s ease;
+    }
+    .nav-cta:hover::before { left: 100%; }
+    .nav-cta:hover { background: var(--gold-champ); }
+
+    /* Hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: none;
+      z-index: 1001;
+    }
+    .hamburger span {
+      display: block;
+      width: 26px; height: 1px;
+      background: var(--gold);
+      transition: all 0.5s ease;
+    }
+    .hamburger.open span:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .hamburger.open span:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+    /* Mobile overlay */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: var(--black);
+      z-index: 999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+    .mobile-menu.open { opacity: 1; }
+    .mobile-menu a {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: 0.2em;
+      color: var(--ivory);
+      text-decoration: none;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: color 0.4s ease, opacity 0.5s ease, transform 0.5s ease;
+    }
+    .mobile-menu.open a { opacity: 1; transform: translateY(0); }
+    .mobile-menu.open a:nth-child(1) { transition-delay: 0.1s; }
+    .mobile-menu.open a:nth-child(2) { transition-delay: 0.2s; }
+    .mobile-menu.open a:nth-child(3) { transition-delay: 0.3s; }
+    .mobile-menu.open a:nth-child(4) { transition-delay: 0.4s; }
+    .mobile-menu.open a:nth-child(5) { transition-delay: 0.5s; }
+    .mobile-menu a:hover { color: var(--gold); }
+
+    /* ============================================================
+       HERO SECTION
+    ============================================================ */
+    #hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: radial-gradient(ellipse at center, #130f00 0%, #080808 45%, #000000 100%);
+    }
+
+    /* Particle canvas */
+    #particle-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Rotating ornament rings */
+    .hero-ornament {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    .ring-outer {
+      width: 420px; height: 420px;
+      border: 1px solid rgba(201, 168, 76, 0.18);
+      border-radius: 50%;
+      animation: rotateRing 18s linear infinite;
+      position: relative;
+    }
+    .ring-outer::before {
+      content: '';
+      position: absolute;
+      inset: 12px;
+      border: 1px dashed rgba(201, 168, 76, 0.12);
+      border-radius: 50%;
+      animation: rotateRing 12s linear infinite reverse;
+    }
+    .ring-outer::after {
+      content: '◆';
+      position: absolute;
+      top: -8px; left: 50%;
+      transform: translateX(-50%);
+      color: var(--gold);
+      font-size: 0.7rem;
+      opacity: 0.6;
+    }
+    @keyframes rotateRing {
+      from { transform: rotate(0deg); }
+      to   { transform: rotate(360deg); }
+    }
+
+    /* Hero content */
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 0 2rem;
+    }
+
+    .hero-pre-line {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      animation: fadeDown 1s ease 0.4s forwards;
+    }
+    .hero-rule {
+      width: 60px; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .hero-rule.right { background: linear-gradient(90deg, var(--gold), transparent); }
+    .hero-pre-text {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 200;
+      letter-spacing: 0.45em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.2rem, 5.5vw, 5rem);
+      font-weight: 400;
+      color: var(--ivory);
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.2rem;
+      overflow: hidden;
+    }
+    .hero-headline .word {
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(40px);
+      animation: wordRise 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes wordRise {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-subline {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: clamp(1rem, 1.8vw, 1.35rem);
+      color: var(--gold-champ);
+      letter-spacing: 0.05em;
+      margin-bottom: 2.5rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 1.6s forwards;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-brand-shimmer {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 4vw, 3.2rem);
+      font-weight: 600;
+      letter-spacing: 0.35em;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-pale) 30%, var(--gold-champ) 50%, var(--gold-pale) 70%, var(--gold) 100%);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmerText 3s linear infinite, fadeUp 1s ease 0.8s forwards;
+      opacity: 0;
+      display: block;
+      margin-bottom: 0.6rem;
+    }
+    @keyframes shimmerText {
+      to { background-position: 200% center; }
+    }
+
+    .hero-ctas {
+      display: flex;
+      gap: 1.2rem;
+      justify-content: center;
+      opacity: 0;
+      animation: fadeUp 1s ease 2s forwards;
+    }
+
+    .btn-gold {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 400;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 0.9rem 2rem;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.5s ease;
+    }
+    .btn-gold::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.6s ease;
+    }
+    .btn-gold:hover::before { left: 100%; }
+    .btn-gold:hover { background: var(--gold-champ); }
+
+    .btn-ghost {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.9rem 2rem;
+      cursor: none;
+      text-decoration: none;
+      display: inline-block;
+      transition: background 0.5s ease, color 0.5s ease;
+    }
+    .btn-ghost:hover { background: var(--glow-soft); color: var(--gold-champ); }
+
+    /* Scroll chevron */
+    .scroll-indicator {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      opacity: 0;
+      animation: fadeUp 1s ease 2.5s forwards;
+    }
+    .scroll-indicator span {
+      font-family: var(--font-ui);
+      font-size: 0.55rem;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      opacity: 0.6;
+    }
+    .chevron {
+      width: 16px; height: 16px;
+      border-right: 1px solid var(--gold);
+      border-bottom: 1px solid var(--gold);
+      transform: rotate(45deg);
+      animation: bounce 2s ease infinite;
+      opacity: 0.6;
+    }
+    @keyframes bounce {
+      0%, 100% { transform: rotate(45deg) translateY(0); }
+      50% { transform: rotate(45deg) translateY(6px); }
+    }
+
+    /* ============================================================
+       SECTION COMMON
+    ============================================================ */
+    section { position: relative; overflow: hidden; }
+
+    .section-title-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-bottom: 4rem;
+    }
+    .section-rule {
+      flex: 1;
+      max-width: 120px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold));
+    }
+    .section-rule.right { background: linear-gradient(90deg, var(--gold), transparent); }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 0.75rem;
+      font-weight: 400;
+      letter-spacing: 0.4em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+
+    /* Scroll reveal base */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translateX(-40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal-left.visible { opacity: 1; transform: translateX(0); }
+    .reveal-right {
+      opacity: 0;
+      transform: translateX(40px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+    .reveal-right.visible { opacity: 1; transform: translateX(0); }
+
+    /* ============================================================
+       ABOUT SECTION
+    ============================================================ */
+    #about {
+      padding: 8rem 4rem;
+      background: var(--charcoal);
+    }
+
+    .about-roman {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      font-family: var(--font-display);
+      font-size: 22vw;
+      font-weight: 700;
+      color: rgba(201, 168, 76, 0.03);
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+
+    .about-inner {
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 0 4rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-image-wrap {
+      /* CSS-only decorative placeholder */
+      background: linear-gradient(135deg, #1a1200, #0d0900);
+      aspect-ratio: 4/5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-image-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 20px;
+      border: 1px solid rgba(201, 168, 76, 0.25);
+    }
+    .gem-svg {
+      opacity: 0.4;
+    }
+
+    .about-divider {
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+      width: 1px;
+      align-self: stretch;
+      min-height: 400px;
+    }
+
+    .about-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 0;
+    }
+    .about-quote-mark {
+      font-family: var(--font-body);
+      font-size: 6rem;
+      line-height: 0.6;
+      color: var(--gold);
+      opacity: 0.4;
+      margin-bottom: 1rem;
+    }
+    .about-quote {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--gold-champ);
+      line-height: 1.6;
+      margin-bottom: 2rem;
+    }
+    .about-heading {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      color: var(--ivory);
+      margin-bottom: 1.2rem;
+    }
+    .about-body {
+      font-family: var(--font-body);
+      font-size: 1.1rem;
+      line-height: 2;
+      color: rgba(250, 246, 239, 0.7);
+    }
+
+    /* ============================================================
+       COLLECTIONS SECTION
+    ============================================================ */
+    #collections {
+      padding: 8rem 4rem;
+      background: var(--black);
+    }
+
+    .collections-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .collection-card {
+      background: rgba(17, 17, 17, 0.8);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      box-shadow: inset 0 0 40px rgba(201, 168, 76, 0.03);
+      transition: transform 0.7s ease, box-shadow 0.7s ease, border-color 0.7s ease;
+      cursor: none;
+    }
+    .collection-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 20px 60px rgba(201, 168, 76, 0.15), inset 0 0 40px rgba(201, 168, 76, 0.05);
+      border-color: rgba(201, 168, 76, 0.5);
+    }
+
+    .card-image {
+      /* CSS-only placeholder — REPLACE WITH PRODUCT PHOTO */
+      background: linear-gradient(135deg, #1a1200, #0d0900);
+      aspect-ratio: 3/4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    .collection-card:hover .card-image svg {
+      transform: scale(1.05);
+      transition: transform 0.7s ease;
+    }
+    .card-image svg { transition: transform 0.7s ease; }
+
+    .card-body {
+      padding: 1.8rem;
+    }
+    .card-name {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      color: var(--gold-champ);
+      margin-bottom: 0.7rem;
+    }
+    .card-desc {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: rgba(250, 246, 239, 0.6);
+      margin-bottom: 1.2rem;
+    }
+    .card-link {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: gap 0.4s ease, color 0.4s ease;
+    }
+    .card-link:hover { gap: 0.9rem; color: var(--gold-champ); }
+    .card-link-arrow { font-size: 0.8rem; }
+
+    /* ============================================================
+       COUNTDOWN SECTION
+    ============================================================ */
+    #countdown {
+      padding: 7rem 4rem;
+      background: var(--charcoal);
+      text-align: center;
+      position: relative;
+    }
+
+    #countdown::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: 
+ radial-gradient(circle at 1px 1px, rgba(201, 168, 76, 0.06) 1px, transparent 0);
+      background-size: 40px 40px;
+      pointer-events: none;
+    }
+
+    .countdown-glow {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse at center, rgba(201, 168, 76, 0.08) 0%, transparent 70%);
+      pointer-events: none;
+      animation: glowPulse 3s ease infinite;
+    }
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.6; transform: translate(-50%, -50%) scale(1); }
+      50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+    }
+
+    .countdown-label {
+      font-family: var(--font-display);
+      font-size: clamp(1.6rem, 4vw, 3rem);
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      background: linear-gradient(90deg, var(--gold), var(--gold-pale), var(--gold));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: shimmerText 3s linear infinite;
+      position: relative; z-index: 1;
+      margin-bottom: 0.8rem;
+    }
+    .countdown-date {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 1.1rem;
+      color: var(--gold-champ);
+      opacity: 0.8;
+      margin-bottom: 3.5rem;
+      position: relative; z-index: 1;
+    }
+
+    .timer-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative; z-index: 1;
+    }
+    .timer-box {
+      background: rgba(8, 8, 8, 0.6);
+      border: 1px solid rgba(201, 168, 76, 0.25);
+      backdrop-filter: blur(12px);
+      padding: 1.5rem 2rem;
+      min-width: 110px;
+      text-align: center;
+    }
+    .timer-num {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      color: var(--gold);
+      display: block;
+      line-height: 1;
+    }
+    .timer-label {
+      font-family: var(--font-ui);
+      font-size: 0.55rem;
+      font-weight: 200;
+      letter-spacing: 0.3em;
+      color: rgba(250, 246, 239, 0.5);
+      margin-top: 0.5rem;
+      display: block;
+    }
+    .timer-sep {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      color: var(--gold);
+      opacity: 0.4;
+      align-self: center;
+    }   
+    /* ============================================================
+       CRAFTSMANSHIP SECTION
+    ============================================================ */
+    #craftsmanship {
+      padding: 8rem 4rem;
+      background: var(--black);
+    }
+
+    .craft-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 1200px;
+      margin: 0 auto;
+      position: relative;
+    }
+    .craft-grid::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 24.9%, rgba(201,168,76,0.15) 25%, transparent 25.1%),
+        linear-gradient(90deg, transparent 49.9%, rgba(201,168,76,0.15) 50%, transparent 50.1%),
+        linear-gradient(90deg, transparent 74.9%, rgba(201,168,76,0.15) 75%, transparent 75.1%);
+      pointer-events: none;
+    }
+
+    .craft-item {
+      padding: 3rem 2.5rem;
+      text-align: center;
+    }
+    .craft-icon {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 1.2rem;
+      display: block;
+      animation: iconPulse 3s ease infinite;
+    }
+    @keyframes iconPulse {
+      0%, 100% { text-shadow: 0 0 10px rgba(201,168,76,0); }
+      50% { text-shadow: 0 0 20px rgba(201,168,76,0.5); }
+    }
+    .craft-counter {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--gold-champ);
+      display: block;
+      margin-bottom: 0.5rem;
+    }
+    .craft-name {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(250, 246, 239, 0.6);
+    }
+    /* ============================================================
+       TESTIMONIALS
+    ============================================================ */
+    #testimonials {
+      padding: 8rem 4rem;
+      background: var(--charcoal);
+      text-align: center;
+      position: relative;
+    }
+
+    #testimonials::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 700px; height: 400px;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .testimonial-slide {
+      display: none;
+      max-width: 700px;
+      margin: 0 auto;
+      position: relative; z-index: 1;
+      animation: fadeInSlide 0.7s ease;
+    }
+    .testimonial-slide.active { display: block; }
+    @keyframes fadeInSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .t-quote-mark {
+      font-family: var(--font-body);
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.3;
+      line-height: 0.8;
+      margin-bottom: 1rem;
+      display: block;
+    }
+    .t-text {
+      font-family: var(--font-body);
+      font-style: italic;
+      font-size: 1.25rem;
+      line-height: 1.8;
+      color: rgba(250, 246, 239, 0.85);
+      margin-bottom: 2.5rem;
+    }
+    .t-monogram {
+      width: 52px; height: 52px;
+      border-radius: 50%;
+      border: 1px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 0.8rem;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+    .t-name {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 300;
+      letter-spacing: 0.2em;
+      color: var(--gold-champ);
+    }
+
+    .testimonial-dots {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-top: 2.5rem;
+      position: relative; z-index: 1;
+    }
+    .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: rgba(201,168,76,0.25);
+      cursor: none;
+      transition: background 0.4s ease, transform 0.4s ease;
+    }
+    .dot.active { background: var(--gold); transform: scale(1.4); }
+/* ============================================================
+       NEWSLETTER SECTION
+    ============================================================ */
+    #newsletter {
+      padding: 8rem 4rem;
+      background: var(--black);
+      text-align: center;
+    }
+
+    .nl-heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 3vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      color: var(--ivory);
+      margin-bottom: 1rem;
+    }
+    .nl-sub {
+      font-family: var(--font-body);
+      font-size: 1.05rem;
+      color: rgba(250, 246, 239, 0.6);
+      max-width: 520px;
+      margin: 0 auto 2.5rem;
+      line-height: 1.7;
+    }
+
+    .nl-form {
+      display: flex;
+      max-width: 480px;
+      margin: 0 auto 1.2rem;
+      border: 1px solid rgba(201, 168, 76, 0.4);
+      overflow: hidden;
+    }
+    .nl-input {
+      flex: 1;
+      background: rgba(17, 17, 17, 0.8);
+      border: none;
+      padding: 1rem 1.5rem;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      font-weight: 300;
+      letter-spacing: 0.1em;
+      color: var(--ivory);
+      outline: none;
+      transition: background 0.4s ease, box-shadow 0.4s ease;
+    }
+    .nl-input::placeholder { color: rgba(250, 246, 239, 0.35); }
+    .nl-input:focus {
+      background: rgba(25, 20, 5, 0.9);
+      box-shadow: inset 0 0 20px rgba(201, 168, 76, 0.06);
+    }
+    .nl-btn {
+      font-family: var(--font-ui);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 1rem 1.5rem;
+      cursor: none;
+      position: relative;
+      overflow: hidden;
+      transition: background 0.5s ease;
+      white-space: nowrap;
+    }
+    .nl-btn::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.6s ease;
+    }
+    .nl-btn:hover::before { left: 100%; }
+    .nl-btn:hover { background: var(--gold-champ); }
+
+    .nl-fine {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      font-weight: 200;
+      letter-spacing: 0.15em;
+      color: rgba(250, 246, 239, 0.3);
+    }
+
+    /* ============================================================
+       FOOTER
+    ============================================================ */
+    footer {
+      padding: 5rem 4rem 2rem;
+      background: var(--charcoal);
+      border-top: 1px solid rgba(201, 168, 76, 0.15);
+    }
+
+    .footer-top {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      display: block;
+      margin-bottom: 1.2rem;
+    }
+    .footer-ornament {
+      width: 160px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 0 auto;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      gap: 2rem;
+      text-align: center;
+    }
+    .footer-col h4 {
+      font-family: var(--font-display);
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li { margin-bottom: 0.6rem; }
+    .footer-col ul a {
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      font-weight: 200;
+      letter-spacing: 0.1em;
+      color: rgba(250, 246, 239, 0.45);
+      text-decoration: none;
+      transition: color 0.4s ease;
+    }
+    .footer-col ul a:hover { color: var(--gold); }
+
+    .footer-social {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 3rem;
+    }
+    .social-icon {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: none;
+      transition: border-color 0.5s ease, background 0.5s ease;
+    }
+    .social-icon:hover {
+      border-color: var(--gold);
+      background: var(--glow-soft);
+    }
+    .social-icon svg { fill: rgba(250, 246, 239, 0.5); transition: fill 0.4s ease; width: 16px; height: 16px; }
+    .social-icon:hover svg { fill: var(--gold); }
+
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(201, 168, 76, 0.08);
+      padding-top: 1.5rem;
+    }
+    .footer-copy {
+      font-family: var(--font-ui);
+      font-size: 0.6rem;
+      font-weight: 200;
+      letter-spacing: 0.2em;
+      color: rgba(250, 246, 239, 0.25);
+    }
+/* ============================================================
+       RESPONSIVE BREAKPOINTS
+    ============================================================ */
+    @media (max-width: 1199px) {
+      nav { padding: 1.2rem 2rem; }
+      nav.scrolled { padding: 0.8rem 2rem; }
+      .collections-grid { grid-template-columns: repeat(2, 1fr); }
+      .craft-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-divider { display: none; }
+      #about { padding: 6rem 3rem; }
+      #collections { padding: 6rem 3rem; }
+      #craftsmanship { padding: 6rem 3rem; }
+    }
+
+    @media (max-width: 767px) {
+      nav { padding: 1rem 1.5rem; }
+      nav.scrolled { padding: 0.8rem 1.5rem; }
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { display: flex; }
+
+      .hero-headline { font-size: clamp(1.8rem, 7vw, 3rem); }
+      .hero-ctas { flex-direction: column; align-items: center; }
+      .ring-outer { width: 260px; height: 260px; }
+
+      #about { padding: 5rem 1.5rem; }
+      #collections { padding: 5rem 1.5rem; }
+      .collections-grid { grid-template-columns: 1fr; }
+      #countdown { padding: 5rem 1.5rem; }
+      .timer-wrap { flex-wrap: wrap; }
+      .timer-box { min-width: 80px; padding: 1rem 1.2rem; }
+      #craftsmanship { padding: 5rem 1.5rem; }
+      .craft-grid { grid-template-columns: repeat(2, 1fr); }
+      #testimonials { padding: 5rem 1.5rem; }
+      #newsletter { padding: 5rem 1.5rem; }
+      .nl-form { flex-direction: column; }
+      .nl-btn { padding: 0.8rem; }
+      footer { padding: 4rem 1.5rem 2rem; }
+      .footer-links { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="">
+
+  <!-- Custom Cursor -->
+  <div id="cursor-dot" style="left: 454px; top: 357px;"></div>
+  <div id="cursor-ring" style="left: 477.838px; top: 345.636px;"></div>
+
+  <!-- ============================================================
+       NAVIGATION
+  ============================================================ -->
+  <nav id="navbar" class="">
+    <a href="http://127.0.0.1:5500/index.html#hero" class="nav-logo">RHISAANVI</a>
+    <ul class="nav-links">
+      <li><a href="http://127.0.0.1:5500/index.html#collections">Collections</a></li>
+      <li><a href="http://127.0.0.1:5500/index.html#craftsmanship">Craftsmanship</a></li>
+      <li><a href="http://127.0.0.1:5500/index.html#about">Our Story</a></li>
+      <li><a href="http://127.0.0.1:5500/index.html#testimonials">Atelier</a></li>
+      <li><a href="http://127.0.0.1:5500/index.html#newsletter">Contact</a></li>
+    </ul>
+    <a href="http://127.0.0.1:5500/index.html#newsletter" class="nav-cta">Book a Private Viewing</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu Overlay -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="http://127.0.0.1:5500/index.html#collections" class="mobile-link">Collections</a>
+    <a href="http://127.0.0.1:5500/index.html#craftsmanship" class="mobile-link">Craftsmanship</a>
+    <a href="http://127.0.0.1:5500/index.html#about" class="mobile-link">Our Story</a>
+    <a href="http://127.0.0.1:5500/index.html#testimonials" class="mobile-link">Atelier</a>
+    <a href="http://127.0.0.1:5500/index.html#newsletter" class="mobile-link">Contact</a>
+  </div>
+  <!-- ============================================================
+       HERO SECTION
+  ============================================================ -->
+  <section id="hero">
+    <canvas id="particle-canvas" width="300" height="150"></canvas>
+
+    <div class="hero-ornament" style="transform: translate(calc(-50% - 1.60645px), calc(-50% + 1.29813px));">
+      <div class="ring-outer"></div>
+    </div>
+
+    <div class="hero-content" style="transform: translate(-0.602419px, 0.486797px);">
+      <div class="hero-pre-line">
+        <span class="hero-rule"></span>
+        <span class="hero-pre-text">Grand Opening &nbsp;·&nbsp; 2025</span>
+        <span class="hero-rule right"></span>
+      </div>
+
+      <span class="hero-brand-shimmer">RHISAANVI</span>
+
+      <h1 class="hero-headline" id="heroHeadline"><span class="word" style="animation-delay:0.9s">Where&nbsp;</span><span class="word" style="animation-delay:1.02s">Every&nbsp;</span><span class="word" style="animation-delay:1.1400000000000001s">Gem&nbsp;</span><span class="word" style="animation-delay:1.26s">Tells&nbsp;</span><span class="word" style="animation-delay:1.38s">an&nbsp;</span><span class="word" style="animation-delay:1.5s">Eternal&nbsp;</span><span class="word" style="animation-delay:1.62s">Story&nbsp;</span></h1>
+
+      <p class="hero-subline">Handcrafted jewellery of extraordinary beauty</p>
+
+      <div class="hero-ctas">
+        <a href="http://127.0.0.1:5500/index.html#collections" class="btn-gold">Explore Collections</a>
+        <a href="http://127.0.0.1:5500/index.html#about" class="btn-ghost">Our Story</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="chevron"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT / BRAND STORY SECTION
+  ============================================================ -->
+  <section id="about">
+    <span class="about-roman" aria-hidden="true">I</span>
+    <div class="about-inner">
+      <!-- Left: decorative image placeholder — REPLACE WITH PRODUCT PHOTO -->
+      <div class="about-image-wrap reveal-left visible">
+        <svg class="gem-svg" width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <polygon points="60,10 100,45 85,100 35,100 20,45" stroke="#C9A84C" stroke-width="1" fill="none" opacity="0.6"></polygon>
+          <polygon points="60,10 100,45 60,60" stroke="#C9A84C" stroke-width="0.5" fill="none" opacity="0.4"></polygon>
+          <polygon points="60,10 20,45 60,60" stroke="#C9A84C" stroke-width="0.5" fill="none" opacity="0.4"></polygon>
+          <polygon points="20,45 85,100 60,60" stroke="#C9A84C" stroke-width="0.5" fill="none" opacity="0.3"></polygon>
+          <polygon points="100,45 35,100 60,60" stroke="#C9A84C" stroke-width="0.5" fill="none" opacity="0.3"></polygon>
+          <circle cx="60" cy="60" r="3" fill="#C9A84C" opacity="0.5"></circle>
+        </svg>
+      </div>
+
+      <div class="about-divider"></div>
+
+      <!-- Right: editorial text -->
+      <div class="about-text reveal-right visible">
+        <span class="about-quote-mark" aria-hidden="true">"</span>
+        <p class="about-quote">
+          Born of devotion, forged in fire — each piece a whisper of the eternal.
+        </p>
+        <h2 class="about-heading">The Art of Sublime Creation</h2>
+        <p class="about-body">
+          Rhisaanvi was founded on a singular belief: that jewellery is not mere adornment,
+          but the language of the soul. Every stone is chosen for its story. Every setting crafted
+          by hands that have spent decades learning the silence between gold and light.<br><br>
+          From the ateliers of Mumbai, we bring to the world pieces that carry the warmth of devotion,
+          the precision of mastery, and the grace of timeless beauty.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       COLLECTIONS SECTION
+  ============================================================ -->
+  <section id="collections">
+    <div class="section-title-wrap reveal visible">
+      <span class="section-rule"></span>
+      <span class="section-title">Collections</span>
+      <span class="section-rule right"></span>
+    </div>
+
+    <div class="collections-grid">
+
+      <!-- Card 1 -->
+      <div class="collection-card reveal visible" style="transition-delay: 0s;">
+        <div class="card-image">
+          <!-- REPLACE WITH PRODUCT PHOTO -->
+          <svg width="80" height="90" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.45;">
+            <ellipse cx="40" cy="40" rx="28" ry="32" stroke="#C9A84C" stroke-width="1"></ellipse>
+            <ellipse cx="40" cy="40" rx="14" ry="16" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="3 2"></ellipse>
+            <line x1="40" y1="8" x2="40" y2="72" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"></line>
+            <line x1="12" y1="40" x2="68" y2="40" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"></line>
+            <circle cx="40" cy="40" r="3" fill="#C9A84C" opacity="0.6"></circle>
+            <path d="M40 8 L68 40 L40 72 L12 40 Z" stroke="#E8C97E" stroke-width="0.5" opacity="0.25"></path>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Celestial Bloom</h3>
+          <p class="card-desc">Where stars meet petal — floral motifs in rose gold and moonstone, capturing the poetry of a midnight garden.</p>
+          <a href="http://127.0.0.1:5500/index.html#" class="card-link">Discover <span class="card-link-arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="collection-card reveal visible" style="transition-delay: 0.15s;">
+        <div class="card-image">
+          <!-- REPLACE WITH PRODUCT PHOTO -->
+          <svg width="80" height="90" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.45;">
+            <path d="M40 10 L65 50 L40 80 L15 50 Z" stroke="#C9A84C" stroke-width="1" fill="none"></path>
+            <path d="M40 10 L65 50 L40 45 Z" stroke="#C9A84C" stroke-width="0.5" fill="none" opacity="0.5"></path>
+            <path d="M40 10 L15 50 L40 45 Z" stroke="#C9A84C" stroke-width="0.5" fill="none" opacity="0.5"></path>
+            <path d="M15 50 L40 80 L40 45 Z" stroke="#C9A84C" stroke-width="0.5" fill="none" opacity="0.4"></path>
+            <path d="M65 50 L40 80 L40 45 Z" stroke="#C9A84C" stroke-width="0.5" fill="none" opacity="0.4"></path>
+            <circle cx="40" cy="45" r="4" fill="#E8C97E" opacity="0.5"></circle>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Eternal Arc</h3>
+          <p class="card-desc">Arcs of 22K gold embracing raw diamonds — geometry made sacred, beauty made infinite.</p>
+          <a href="http://127.0.0.1:5500/index.html#" class="card-link">Discover <span class="card-link-arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="collection-card reveal visible" style="transition-delay: 0.3s;">
+        <div class="card-image">
+          <!-- REPLACE WITH PRODUCT PHOTO -->
+          <svg width="80" height="90" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg" style="opacity:0.45;">
+            <rect x="20" y="18" width="40" height="54" stroke="#C9A84C" stroke-width="1" fill="none"></rect>
+            <rect x="28" y="26" width="24" height="38" stroke="#C9A84C" stroke-width="0.5" stroke-dasharray="2 2" fill="none" opacity="0.5"></rect>
+            <line x1="20" y1="45" x2="60" y2="45" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"></line>
+            <line x1="40" y1="18" x2="40" y2="72" stroke="#C9A84C" stroke-width="0.5" opacity="0.4"></line>
+            <circle cx="40" cy="45" r="5" stroke="#E8C97E" stroke-width="0.8" fill="none" opacity="0.7"></circle>
+            <circle cx="40" cy="45" r="2" fill="#C9A84C" opacity="0.6"></circle>
+          </svg>
+        </div>
+        <div class="card-body">
+          <h3 class="card-name">Regal Noir</h3>
+          <p class="card-desc">Deep onyx set in hand-chased gold — a collection for those who wear the night as their crown.</p>
+          <a href="http://127.0.0.1:5500/index.html#" class="card-link">Discover <span class="card-link-arrow">→</span></a>
+        </div>
+      </div>
+
+    </div>
+<!-- ============================================================
+       COUNTDOWN BANNER
+  ============================================================ -->
+  <section id="countdown">
+    <div class="countdown-glow"></div>
+    <p class="countdown-label reveal visible">THE GRAND OPENING</p>
+    <p class="countdown-date reveal visible">"15th August, 2025 — Mumbai, India"</p>
+
+    <div class="timer-wrap reveal visible">
+      <div class="timer-box">
+        <span class="timer-num" id="cd-days">000</span>
+        <span class="timer-label">Days</span>
+      </div>
+      <span class="timer-sep">◆</span>
+      <div class="timer-box">
+        <span class="timer-num" id="cd-hours">00</span>
+        <span class="timer-label">Hours</span>
+      </div>
+      <span class="timer-sep">◆</span>
+      <div class="timer-box">
+        <span class="timer-num" id="cd-mins">00</span>
+        <span class="timer-label">Minutes</span>
+      </div>
+      <span class="timer-sep">◆</span>
+      <div class="timer-box">
+        <span class="timer-num" id="cd-secs">00</span>
+        <span class="timer-label">Seconds</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CRAFTSMANSHIP FEATURES
+  ============================================================ -->
+  <section id="craftsmanship">
+    <div class="section-title-wrap reveal visible">
+      <span class="section-rule"></span>
+      <span class="section-title">Our Promise</span>
+      <span class="section-rule right"></span>
+    </div>
+
+    <div class="craft-grid">
+      <div class="craft-item reveal visible" style="transition-delay:0s;">
+        <span class="craft-icon">◈</span>
+        <span class="craft-counter" data-target="500" data-suffix="+">500+</span>
+        <span class="craft-name">Hand-Set Gemstones · Designs</span>
+      </div>
+      <div class="craft-item reveal visible" style="transition-delay:0.15s;">
+        <span class="craft-icon">◈</span>
+        <span class="craft-counter" data-target="22" data-suffix="K">22K</span>
+        <span class="craft-name">22K Gold Certified Purity</span>
+      </div>
+      <div class="craft-item reveal visible" style="transition-delay:0.3s;">
+        <span class="craft-icon">◈</span>
+        <span class="craft-counter" data-target="100" data-suffix="%">100%</span>
+        <span class="craft-name">Lifetime Polish Guarantee</span>
+      </div>
+      <div class="craft-item reveal visible" style="transition-delay:0.45s;">
+        <span class="craft-icon">◈</span>
+        <span class="craft-counter" data-target="15" data-suffix=" Yrs">15 Yrs</span>
+        <span class="craft-name">Bespoke Atelier Legacy</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       TESTIMONIALS CAROUSEL
+  ============================================================ -->
+  <section id="testimonials">
+    <div class="section-title-wrap reveal visible">
+      <span class="section-rule"></span>
+      <span class="section-title">In Their Words</span>
+      <span class="section-rule right"></span>
+    </div>
+
+    <div id="testimonial-carousel">
+      <div class="testimonial-slide active">
+        <span class="t-quote-mark">"</span>
+        <p class="t-text">Rhisaanvi crafted my wedding necklace with a devotion I had never seen before. Every stone placed with intention, every curve a poem. I wept when I first held it.</p>
+        <div class="t-monogram">A.S</div>
+        <p class="t-name">Ananya Sharma &nbsp;·&nbsp; Mumbai</p>
+      </div>
+      <div class="testimonial-slide">
+        <span class="t-quote-mark">"</span>
+        <p class="t-text">There are jewellers, and then there is Rhisaanvi. The bespoke consultation felt like collaborating with an artist who understood not just my taste, but my soul.</p>
+        <div class="t-monogram">P.M</div>
+        <p class="t-name">Priya Mehta &nbsp;·&nbsp; Delhi</p>
+      </div>
+      <div class="testimonial-slide">
+        <span class="t-quote-mark">"</span>
+        <p class="t-text">I have worn jewellery from across the world. None has moved me the way a single Rhisaanvi piece does. It is not gold and stone — it is time, memory, and light.</p>
+        <div class="t-monogram">R.K</div>
+        <p class="t-name">Raveena Kapoor &nbsp;·&nbsp; Bangalore</p>
+      </div>
+    </div>
+
+    <div class="testimonial-dots">
+      <div class="dot active" data-index="0"></div>
+      <div class="dot" data-index="1"></div>
+      <div class="dot" data-index="2"></div>
+    </div>
+  </section>
+  <!-- ============================================================
+       NEWSLETTER / EXCLUSIVE ACCESS
+  ============================================================ -->
+  <section id="newsletter">
+    <div class="section-title-wrap reveal visible">
+      <span class="section-rule"></span>
+      <span class="section-title">Exclusive Access</span>
+      <span class="section-rule right"></span>
+    </div>
+
+    <h2 class="nl-heading reveal visible">Join the Inner Circle</h2>
+    <p class="nl-sub reveal visible">
+      Be the first to receive exclusive previews, private event invitations, and bespoke offers crafted only for our most discerning patrons.
+    </p>
+
+    <div class="nl-form reveal visible">
+      <input class="nl-input" type="email" placeholder="Your email address">
+      <button class="nl-btn">Request Exclusive Access</button>
+    </div>
+
+    <p class="nl-fine reveal visible">We honor your privacy. No spam, ever.</p>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+  ============================================================ -->
+  <footer>
+    <div class="footer-top">
+      <span class="footer-logo">RHISAANVI</span>
+      <div class="footer-ornament"></div>
+    </div>
+
+    <div class="footer-links">
+      <div class="footer-col">
+        <h4>Collections</h4>
+        <ul>
+          <li><a href="http://127.0.0.1:5500/index.html#">Celestial Bloom</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#">Eternal Arc</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#">Regal Noir</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#">Bespoke</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="http://127.0.0.1:5500/index.html#">Our Story</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#">Craftsmanship</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#">Atelier</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#">Press</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="http://127.0.0.1:5500/index.html#">Privacy Policy</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#">Terms of Service</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#">Return Policy</a></li>
+          <li><a href="http://127.0.0.1:5500/index.html#">Certifications</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-social">
+      <!-- Instagram -->
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"></path></svg>
+      </div>
+      <!-- Pinterest -->
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0C5.373 0 0 5.373 0 12c0 5.084 3.163 9.426 7.627 11.174-.105-.949-.2-2.405.042-3.441.218-.937 1.407-5.965 1.407-5.965s-.359-.719-.359-1.782c0-1.668.967-2.914 2.171-2.914 1.023 0 1.518.769 1.518 1.69 0 1.029-.655 2.568-.994 3.995-.283 1.194.599 2.169 1.777 2.169 2.133 0 3.772-2.249 3.772-5.495 0-2.873-2.064-4.882-5.012-4.882-3.414 0-5.418 2.561-5.418 5.207 0 1.031.397 2.138.893 2.738a.36.36 0 01.083.345l-.333 1.36c-.053.22-.174.267-.402.161-1.499-.698-2.436-2.889-2.436-4.649 0-3.785 2.75-7.262 7.929-7.262 4.163 0 7.398 2.967 7.398 6.931 0 4.136-2.607 7.464-6.227 7.464-1.216 0-2.359-.632-2.75-1.378l-.748 2.853c-.271 1.043-1.002 2.35-1.492 3.146C9.57 23.812 10.763 24 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"></path></svg>
+      </div>
+      <!-- WhatsApp -->
+      <div class="social-icon">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"></path></svg>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 Rhisaanvi. All Rights Reserved. &nbsp;·&nbsp; Crafted with Devotion — Mumbai, India</p>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       JAVASCRIPT
+  ============================================================ -->
+  <script>
+    /* -----------------------------------------------------------
+       CUSTOM CURSOR
+    ----------------------------------------------------------- */
+    const dot  = document.getElementById('cursor-dot');
+    const ring = document.getElementById('cursor-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      dot.style.left  = mx + 'px';
+      dot.style.top   = my + 'px';
+    });
+
+    (function animRing() {
+      rx += (mx - rx) * 0.12;
+      ry += (my - ry) * 0.12;
+      ring.style.left = rx + 'px';
+      ring.style.top  = ry + 'px';
+      requestAnimationFrame(animRing);
+    })();
+
+    document.querySelectorAll('a, button, .collection-card, .dot, .social-icon, .hamburger').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('hovering'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('hovering'));
+    });
+
+    /* -----------------------------------------------------------
+       GOLD PARTICLE DUST
+    ----------------------------------------------------------- */
+    const canvas = document.getElementById('particle-canvas');
+    const ctx    = canvas.getContext('2d');
+    let W, H, particles = [];
+
+    function resize() {
+      W = canvas.width  = canvas.offsetWidth;
+      H = canvas.height = canvas.offsetHeight;
+    }
+    resize();
+    window.addEventListener('resize', resize);
+
+    function randomBetween(a, b) { return a + Math.random() * (b - a); }
+
+    function spawnParticle() {
+      return {
+        x:    randomBetween(0, W),
+        y:    randomBetween(H * 0.2, H),
+        size: randomBetween(0.8, 2.8),
+        speedX: randomBetween(-0.15, 0.15),
+        speedY: randomBetween(-0.35, -0.7),
+        opacity: randomBetween(0.1, 0.6),
+        fade: randomBetween(0.001, 0.003),
+      };
+    }
+
+    for (let i = 0; i < 50; i++) particles.push(spawnParticle());
+
+    function animParticles() {
+      ctx.clearRect(0, 0, W, H);
+      for (let p of particles) {
+        p.x += p.speedX;
+        p.y += p.speedY;
+        p.opacity -= p.fade;
+        if (p.opacity <= 0 || p.y < -10) {
+          Object.assign(p, spawnParticle());
+        }
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(201, 168, 76, ${p.opacity})`;
+        ctx.fill();
+      }
+      requestAnimationFrame(animParticles);
+    }
+    animParticles();
+    /* -----------------------------------------------------------
+       HERO PARALLAX ON MOUSEMOVE
+    ----------------------------------------------------------- */
+    const hero = document.getElementById('hero');
+    hero.addEventListener('mousemove', e => {
+      const cx = window.innerWidth  / 2;
+      const cy = window.innerHeight / 2;
+      const dx = (e.clientX - cx) / cx * 15;
+      const dy = (e.clientY - cy) / cy * 15;
+      document.querySelector('.hero-ornament').style.transform =
+        `translate(calc(-50% + ${dx * 0.4}px), calc(-50% + ${dy * 0.4}px))`;
+      document.querySelector('.hero-content').style.transform =
+        `translate(${dx * 0.15}px, ${dy * 0.15}px)`;
+    });
+
+    /* -----------------------------------------------------------
+       HERO WORD ANIMATION
+    ----------------------------------------------------------- */
+    (function animateHeadline() {
+      const el = document.getElementById('heroHeadline');
+      const words = el.textContent.trim().split(' ');
+      el.innerHTML = words.map((w, i) =>
+        `<span class="word" style="animation-delay:${0.9 + i * 0.12}s">${w}&nbsp;</span>`
+      ).join('');
+    })();
+
+    /* -----------------------------------------------------------
+       NAVBAR SCROLL BEHAVIOR
+    ----------------------------------------------------------- */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    /* -----------------------------------------------------------
+       HAMBURGER / MOBILE MENU
+    ----------------------------------------------------------- */
+    const hamburger  = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const open = hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open', open);
+      mobileMenu.style.display = open ? 'flex' : 'none';
+      // force reflow for transition
+      if (open) { mobileMenu.offsetHeight; mobileMenu.style.opacity = '1'; }
+    });
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('open');
+        mobileMenu.classList.remove('open');
+        setTimeout(() => { mobileMenu.style.display = 'none'; }, 500);
+      });
+    });
+
+    /* -----------------------------------------------------------
+       INTERSECTION OBSERVER — SCROLL REVEAL
+    ----------------------------------------------------------- */
+    const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => revealObserver.observe(el));
+
+    /* -----------------------------------------------------------
+       ANIMATED NUMBER COUNTERS
+    ----------------------------------------------------------- */
+    const counters = document.querySelectorAll('.craft-counter');
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el     = entry.target;
+        const target = +el.dataset.target;
+        const suffix = el.dataset.suffix || '';
+        let current  = 0;
+        const step   = Math.ceil(target / 60);
+        const timer  = setInterval(() => {
+          current = Math.min(current + step, target);
+          el.textContent = current + suffix;
+          if (current >= target) clearInterval(timer);
+        }, 30);
+        counterObserver.unobserve(el);
+      });
+    }, { threshold: 0.5 });
+    counters.forEach(c => counterObserver.observe(c));
+
+    /* -----------------------------------------------------------
+       LIVE COUNTDOWN TIMER
+    ----------------------------------------------------------- */
+    const targetDate = new Date('2025-08-15T00:00:00+05:30').getTime();
+
+    function updateCountdown() {
+      const now  = Date.now();
+      const diff = targetDate - now;
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent  = '000';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent  = '00';
+        document.getElementById('cd-secs').textContent  = '00';
+        return;
+      }
+      const days  = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins  = Math.floor((diff % 3600000)  / 60000);
+      const secs  = Math.floor((diff % 60000)    / 1000);
+      document.getElementById('cd-days').textContent  = String(days).padStart(3, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent  = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent  = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* -----------------------------------------------------------
+       TESTIMONIALS AUTO-CAROUSEL
+    ----------------------------------------------------------- */
+    const slides = document.querySelectorAll('.testimonial-slide');
+    const dots   = document.querySelectorAll('.dot');
+    let current  = 0;
+
+    function goTo(idx) {
+      slides[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      current = (idx + slides.length) % slides.length;
+      slides[current].classList.add('active');
+      dots[current].classList.add('active');
+    }
+
+    dots.forEach(dot => {
+      dot.addEventListener('click', () => goTo(+dot.dataset.index));
+    });
+
+    setInterval(() => goTo(current + 1), 5000);
+  </script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+
+</section></body></html>
